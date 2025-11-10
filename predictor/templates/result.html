@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #1c92d2, #f2fcfe);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            padding: 30px;
+        }
+        .result-text {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .stay {
+            color: green;
+        }
+        .leave {
+            color: red;
+        }
+        .btn-custom {
+            background-color: #1c92d2;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-custom:hover {
+            background-color: #155a8a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card col-md-6 mx-auto">
+            <h2 class="mb-4">📊 Prediction Result</h2>
+
+            {% if result == "Will Stay" %}
+                <p class="result-text stay">✅ {{ result }}</p>
+            {% else %}
+                <p class="result-text leave">⚠️ {{ result }}</p>
+            {% endif %}
+
+            <a href="/" class="btn btn-custom mt-4">🔄 Predict Again</a>
+        </div>
+    </div>
+</body>
+</html>
